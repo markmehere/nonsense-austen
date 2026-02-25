@@ -1,0 +1,9 @@
+out
+dist/austen.onnx
+dist/meta.json
+__pycache__
+.DS_Store
+data/*.bin
+data/austen.txt
+data/met.pkl
+meta.pkl

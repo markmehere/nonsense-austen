@@ -1,0 +1,1 @@
+..\nanogpt-env\Scripts\activate
