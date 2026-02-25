@@ -38,17 +38,18 @@ async function fakeGenerate(
 
   const dangerZone = steps - 20;
   if (text.length > dangerZone) {
+    const indexOr99 = (s) => s === -1 ? 99 : s;
     const endZone = text.slice(dangerZone);
     let cut = Math.min(
-      endZone.indexOf(' '),
-      endZone.indexOf('.'),
-      endZone.indexOf(','),
-      endZone.indexOf('\n')
+      indexOr99(endZone.indexOf(' ')),
+      indexOr99(endZone.indexOf('.')),
+      indexOr99(endZone.indexOf(',')),
+      indexOr99(endZone.indexOf('\n'))
     ) + dangerZone;
-    if (cut !== -1) {
+    if (cut < text.length) {
       const otext = text;
-      text = text.slice(0, dangerZone);
-      if (otext[dangerZone] === '.' || otext[dangerZone] === ' ' || otext[dangerZone] === ',') text += '.';
+      text = text.slice(0, cut);
+      if (otext[cut] === '.' || otext[cut] === ' ' || otext[cut] === ',') text += '.';
     }
   }
 
@@ -223,7 +224,7 @@ async function prepare() {
     "Download the source code on GitHub!"
   ];
   window.prose = result;
-  window.credits = credits.join('\n');
+  window.credits = credits.join('\n').replace('WebGPU', 'Web G.P.U.');
   document.getElementById("letter").innerHTML = (rsplit.map(line => `<p class="prose">${line}</p>`).join('\n') + '\n'
    + credits.map((line, i) => `<p class="${i % 2 ? 'majorCredit' : 'minorCredit'} hidden removed">${line}</p>`).join('\n'))
    .replace("GitHub", "<a href=\"https://github.com/markmehere/nonsense-austen\">GitHub</a>");

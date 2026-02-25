@@ -109,10 +109,10 @@
 .big-letter {
 	position: fixed;
 	background-color: #fff;
-	margin-left: -390px;
+	margin-left: -410px;
 	left: 50vw;
 	height: 80vh;
-	width: 780px;
+	width: 760px;
 	top: 3vh;
 	border-radius: 6px;
 	box-shadow: 0 2px 26px rgba(0, 0, 0, .12);
@@ -121,8 +121,8 @@
 	font-family: "Ms Madi", cursive;
 	font-weight: 400;
 	font-style: normal;
-	font-size: 4vh;
-	padding: 4vh 30px;
+	font-size: 4.4vh;
+	padding: 4.4vh 2vw;
 	cursor: pointer;
 }
 
@@ -130,8 +130,6 @@
 	.big-letter {
 		margin-left: -37vw;
 		width: 70vw;
-		font-size: 4.4vh;
-		padding: 4.4vh 2vw;
 	}
 }
 
